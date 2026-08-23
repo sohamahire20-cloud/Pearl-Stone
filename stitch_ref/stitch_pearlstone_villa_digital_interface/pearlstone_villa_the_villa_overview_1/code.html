@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pearlstone Villa Estate - The Villa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#605e5a",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ccc5bd",
+                        "secondary-fixed": "#e6e2dd",
+                        "surface": "#fdf8f7",
+                        "surface-bright": "#fdf8f7",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e5e2e0",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#6f6d68",
+                        "on-secondary-fixed-variant": "#484743",
+                        "inverse-on-surface": "#f4f0ee",
+                        "primary-fixed": "#e6e2db",
+                        "secondary-fixed-dim": "#cac6c1",
+                        "outline-variant": "#cac6bd",
+                        "on-surface": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c9c6c0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4a4640",
+                        "surface-container": "#f1edec",
+                        "on-background": "#1c1b1b",
+                        "on-tertiary-container": "#726d66",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "on-secondary-container": "#64625e",
+                        "inverse-surface": "#313030",
+                        "tertiary": "#625e57",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#f8f0e7",
+                        "on-surface-variant": "#484740",
+                        "primary": "#605e59",
+                        "surface-container-high": "#ebe7e6",
+                        "secondary-container": "#e3dfda",
+                        "surface-variant": "#e5e2e0",
+                        "tertiary-fixed": "#e9e1d8",
+                        "on-primary-fixed": "#1c1c18",
+                        "primary-container": "#f5f1ea",
+                        "on-primary-fixed-variant": "#484742",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#79776f",
+                        "on-tertiary-fixed": "#1e1b16",
+                        "surface-tint": "#605e59",
+                        "on-secondary-fixed": "#1c1b19",
+                        "surface-container-low": "#f7f3f1",
+                        "background": "#fdf8f7",
+                        "primary-fixed-dim": "#c9c6c0",
+                        "brand-deep-charcoal": "#23221f",
+                        "brand-muted-stone": "#a8a29a",
+                        "brand-forest-green": "#2f3b32",
+                        "brand-bronze": "#b08d57"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0",
+                        "lg": "0",
+                        "xl": "0",
+                        "full": "0"
+                    },
+                    "spacing": {
+                        "edge-margin-desktop": "80px",
+                        "section-gap": "120px",
+                        "element-gap": "16px",
+                        "gutter": "32px",
+                        "edge-margin-mobile": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "nav-link": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "nav-link": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "300" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        [data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        .nav-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Subtle reveal animation for editorial images */
+        .reveal-img {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-img.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden selection:bg-surface-variant selection:text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-edge-margin-mobile md:px-edge-margin-desktop py-4 max-w-container-max mx-auto flat no shadows">
+<button class="flex items-center text-on-surface hover:opacity-70 transition-opacity duration-300" onclick="toggleNav()">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+<a class="font-display-lg text-headline-md tracking-[0.2em] text-on-surface absolute left-1/2 transform -translate-x-1/2" href="#">
+            PEARLSTONE
+        </a>
+<a class="hidden md:block font-nav-link text-nav-link text-on-surface hover:opacity-70 transition-opacity duration-300" href="#">
+            BOOK NOW
+        </a>
+</header>
+<!-- Navigation Drawer Overlay -->
+<nav class="nav-overlay fixed inset-0 w-full h-full z-[60] bg-surface flex flex-col justify-center items-center px-edge-margin-mobile divide-y divide-outline-variant" id="navDrawer">
+<div class="absolute top-0 w-full flex justify-between items-center px-edge-margin-mobile md:px-edge-margin-desktop py-4 border-b border-outline-variant max-w-container-max mx-auto">
+<button class="flex items-center text-on-surface hover:opacity-70 transition-opacity duration-300" onclick="toggleNav()">
+<span class="material-symbols-outlined text-2xl" data-icon="close">close</span>
+</button>
+<span class="font-display-lg text-headline-lg-mobile tracking-[0.1em] text-on-surface absolute left-1/2 transform -translate-x-1/2">
+                PEARLSTONE
+            </span>
+<div class="w-6"></div> <!-- Spacer -->
+</div>
+<div class="flex flex-col items-center w-full max-w-md space-y-8 py-12">
+<a class="group flex items-center space-x-4 w-full justify-center pb-4 text-primary border-b border-primary hover:tracking-widest transition-all duration-500" href="#">
+<span class="material-symbols-outlined text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-icon="villa">villa</span>
+<span class="font-nav-link text-nav-link font-bold">THE ESTATE</span>
+</a>
+<a class="group flex items-center space-x-4 w-full justify-center pb-4 text-on-surface border-b border-transparent hover:border-outline-variant hover:tracking-widest transition-all duration-500" href="#">
+<span class="material-symbols-outlined text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-icon="bed">bed</span>
+<span class="font-nav-link text-nav-link">RESIDENCES</span>
+</a>
+<a class="group flex items-center space-x-4 w-full justify-center pb-4 text-on-surface border-b border-transparent hover:border-outline-variant hover:tracking-widest transition-all duration-500" href="#">
+<span class="material-symbols-outlined text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-icon="sailing">sailing</span>
+<span class="font-nav-link text-nav-link">EXPERIENCES</span>
+</a>
+<a class="group flex items-center space-x-4 w-full justify-center pb-4 text-on-surface border-b border-transparent hover:border-outline-variant hover:tracking-widest transition-all duration-500" href="#">
+<span class="material-symbols-outlined text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-icon="photo_library">photo_library</span>
+<span class="font-nav-link text-nav-link">GALLERY</span>
+</a>
+<a class="group flex items-center space-x-4 w-full justify-center pb-4 text-on-surface border-b border-transparent hover:border-outline-variant hover:tracking-widest transition-all duration-500" href="#">
+<span class="material-symbols-outlined text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-icon="mail">mail</span>
+<span class="font-nav-link text-nav-link">CONTACT</span>
+</a>
+</div>
+</nav>
+<main class="pt-32 md:pt-40 pb-section-gap max-w-container-max mx-auto px-edge-margin-mobile md:px-edge-margin-desktop">
+<!-- Intro Header -->
+<section class="mb-section-gap max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8 leading-tight">
+                An architectural masterpiece<br/>on the water's edge.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Discover a retreat where raw materiality meets unparalleled luxury. The Villa stands as a testament to minimalist design, framed by the natural beauty of the waterfront and designed for those who seek absolute privacy and calm.
+            </p>
+</section>
+<!-- 1. Living Spaces (Asymmetric Split) -->
+<section class="mb-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-8 order-2 md:order-1">
+<img alt="Living Spaces" class="w-full h-auto object-cover reveal-img aspect-[4/3] md:aspect-[16/9]" data-alt="A grand double-height living space in a luxury modernist villa. Expansive floor-to-ceiling glass walls flood the room with natural light, offering panoramic views of a tranquil landscape. Raw, textured stone walls contrast with sleek concrete floors. Minimalist furnishings in deep charcoal and warm ivory are arranged spaciously, maintaining an airy, sophisticated, and calm cinematic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvV3p2wM97-dVi3oOMCC5S8rqIfr45NZUSQuos318So6b_xygBSxDHLkzXlXuuFrC9GOZZlmDSgteUTBy8rzblE2pE2GTWdDATklDEx2hx9ifzfYE21WtiWxW4VbcPK4AG0pwieYDoMOcKA9nWXb24kJ87lklyxZvuYZe_sGVKoM5p7zbT6vAj_g4yrNU5IKqUVucu9-iBx1EdEIRja8ZIelhfrS-GZU62KtobIp3g5ujifjYqKh79I9LQN1vW3rmJRw"/>
+</div>
+<div class="md:col-span-3 md:col-start-10 order-1 md:order-2 mb-8 md:mb-0">
+<h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-6">A sanctuary defined by nature and architecture.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    Double-height volumes and expansive glass walls dissolve the boundary between indoors and out. Raw stone columns and exposed structural elements anchor the space, creating a grounded, monumental living experience that remains intimately connected to the horizon.
+                </p>
+<div class="h-[1px] w-full bg-outline-variant"></div>
+</div>
+</section>
+<!-- 2. The 5 Bedrooms (Offset Portrait & Text) -->
+<section class="mb-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4 md:col-start-2 flex flex-col justify-end pb-12">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">The Residences</span>
+<h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-6">Restorative privacy in every suite.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Each of the five expansive bedrooms is conceived as a private retreat. Dark, polished marble floors provide a cooling counterpoint to the warm walnut furnishings. Panoramic windows offer uninterrupted vistas, turning the shifting light of the landscape into a living canvas.
+                </p>
+</div>
+<div class="md:col-span-6 md:col-start-7">
+<img alt="Bedrooms" class="w-full h-auto object-cover reveal-img aspect-[3/4]" data-alt="A luxurious, minimalist bedroom suite in a high-end villa. Dark polished marble floors reflect the soft, natural light pouring in from a large panoramic window overlooking a serene landscape. A large bed with crisp warm ivory linens is framed by rich walnut wood details. The atmosphere is exceptionally calm, uncluttered, and editorial, embodying quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0lmT_GEAHooaENLlEMVBtf9fR5Xa4O2-iqHJVvEWNg3I3SHLPSIwmeyU5OcbnJpw67Yr5fKjSu0DEi6BWlyUzWHGalfDATlAvcldrB48VJ9ZY33rXCxIcmJVB1bJtsw1nvvD0Xs5q2-s-tzGwy_0Ow6WP7b7ixxcFUDnWnEEjLUGtssLn387kCFEnYU2KEoHp8S2AsitWvZSY1Lam7zPipd5q_9eP00BYyZ7CkH84pJcl_X-aCAQlCcg3lqlVL57Zfg"/>
+</div>
+</section>
+<!-- 3. Infinity Pool & Sunken Lounge (Full Bleed Hero) -->
+<section class="mb-section-gap -mx-edge-margin-mobile md:-mx-edge-margin-desktop relative">
+<div class="relative w-full h-[70vh] md:h-[85vh]">
+<img alt="Infinity Pool" class="absolute inset-0 w-full h-full object-cover" data-alt="An expansive infinity pool at a luxury modernist villa seamlessly blending with the horizon at twilight. A geometric sunken lounge area with minimalist bronze and deep charcoal seating is integrated into the terraced stone patio. Soft, warm architectural lighting highlights the raw concrete and stone textures against the calming dusk sky. Cinematic, sophisticated, and serene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz23YH6LYcHmBO7KmJ2AylMK2bY1a0jOtDnYrqHVPVLKQ_MAUgJkFdaX0PhbrYZ6wIy9ApUnVyJsGhGr51fUQMKa_8CvQWS72y2MT4P0oraZhiIZ9AbV7nX-Ro7yUpmuEOHKZu9z6EGTRAeXJ_0mdF9hILJNxqJ5Ajte4sbE32skired0s6xpxK7gXIzRmKAgzZXDrx1U8vxAdSW4n-WEq7GimiOrJv8KSsK0qOTBi8p5kuSpx3cl4AtrRez24fKmFzA"/>
+<!-- Scrim for text readability -->
+<div class="absolute inset-0 bg-black/20"></div>
+<div class="absolute bottom-0 left-0 w-full p-edge-margin-mobile md:p-edge-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter text-on-primary">
+<div class="md:col-span-5 md:col-start-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-white/80 mb-4 block">The Terraces</span>
+<h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 text-white">Where water meets the sky.</h2>
+<p class="font-body-md text-body-md text-white/90">
+                            The terraced exterior cascades toward the water, centered around a mirror-like infinity pool. A striking sunken lounge offers an intimate gathering space for twilight conversations, surrounded by the subtle sound of water and the estate's architectural glow.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. The Waterfront Estate (Exterior) -->
+<section class="mb-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+<div class="md:col-span-7">
+<img alt="Exterior" class="w-full h-auto object-cover reveal-img aspect-[16/9]" data-alt="The exterior of a striking modernist villa estate set against a vast waterfront at dawn. The architecture features geometric purity, clean lines, and deep overhangs. Reflective pools mirror the structure and the soft, warm light of the early morning sky. The surrounding landscape is manicured yet minimalist, exuding an air of exclusivity and profound calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiJwp_C4aZsNJWeIIKyhlioC4kAUCRfZIHdVga_wTROfJ_k6sZuDvH2xZDD7Tmt3trZRr-ogFNRnLQd2uNX-XGBwG_-v-O3q1bC93L4lXhasLDtFWcCxU4w_XQqfEqMgV0cfkkEWqOZMvSiuyVwUQfWH0I4_gsfdXD8RYBX1DuCuG7amXiMwqPgBFJIGIDP_4C3fh1X8O62c4h27XszLVf6DD2r9VOGWANaVvEUn9R42qSS9MCzSpI8HAmanbtSk7UDQ"/>
+</div>
+<div class="md:col-span-4 md:col-start-9 mt-8 md:mt-0">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">Architecture</span>
+<h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-6">Modernist silhouette, geometric purity.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    The estate's exterior is a study in precise proportions. Striking cantilevered roofs and reflective pools create a dynamic interplay of light and shadow, grounding the monumental structure within its tranquil waterfront setting.
+                </p>
+<div class="w-full h-[1px] bg-outline-variant"></div>
+</div>
+</section>
+<!-- 5. Events CTA Section -->
+<section class="py-24 border-t border-b border-outline-variant flex flex-col items-center text-center max-w-4xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-6 block">Curated Gatherings</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8 leading-tight">
+                Host your most significant moments in absolute privacy.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl">
+                The estate's expansive lawns, flexible living spaces, and dramatic terraces provide an unparalleled canvas for exclusive events, private retreats, and intimate celebrations.
+            </p>
+<a class="inline-block bg-brand-deep-charcoal text-surface px-8 py-4 font-label-sm text-label-sm uppercase tracking-[0.1em] hover:bg-brand-deep-charcoal/90 transition-colors" href="#">
+                INQUIRE ABOUT EVENTS
+            </a>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface border-t border-outline-variant flex flex-col md:flex-row justify-between items-center py-12 px-edge-margin-mobile md:px-edge-margin-desktop space-y-6 md:space-y-0 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md text-on-surface">
+            PEARLSTONE
+        </div>
+<div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">PRIVACY POLICY</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">TERMS OF SERVICE</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">PRESS INQUIRIES</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm text-center md:text-right">
+            © 2024 PEARLSTONE VILLA ESTATE. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+<script>
+        // Navigation Toggle
+        function toggleNav() {
+            const nav = document.getElementById('navDrawer');
+            nav.classList.toggle('open');
+            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+        }
+
+        // Simple Intersection Observer for reveal animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.reveal-img').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>
